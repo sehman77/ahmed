@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://ahmed.binsehman.com/">
 <meta property="og:title" content="حين يتوّج العلم بالوفاء">
 <meta property="og:description" content="رسالة تهنئة إلى الدكتور أحمد بن علي آل مشرف — من أخيه ومحبه محمد آل سحمان">
-<meta property="og:image" content="https://ahmed.binsehman.com/og.jpg">
+<meta property="og:image" content="https://ahmed.binsehman.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,13 +38,13 @@ body.locked{overflow:hidden}
   background-size:120px}
 
 /* ===== الغلاف ===== */
-#cover{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+#cover{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
   background:radial-gradient(90% 70% at 50% 40%, #17474d 0%, #0a2328 60%, #051216 100%);
   transition:opacity 1.2s ease, visibility 1.2s;}
 #cover.gone{opacity:0;visibility:hidden}
 .cover-to{font-size:clamp(17px,4.4vw,22px);color:var(--muted);letter-spacing:.5px}
 .cover-name{font-weight:700;font-size:clamp(24px,6.4vw,36px);color:var(--gold2);text-align:center;line-height:1.6;padding:0 20px}
-.seal{position:relative;width:170px;height:170px;cursor:pointer;border:none;background:none;outline:none;-webkit-tap-highlight-color:transparent}
+.seal{position:relative;width:140px;height:140px;cursor:pointer;border:none;background:none;outline:none;-webkit-tap-highlight-color:transparent}
 .seal svg{width:100%;height:100%;filter:drop-shadow(0 10px 30px rgba(217,179,91,.35));animation:breathe 3.2s ease-in-out infinite}
 .seal .ring{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(244,220,152,.35);animation:ripple 2.6s ease-out infinite}
 .seal .ring.r2{animation-delay:1.3s}
@@ -109,6 +109,18 @@ mark::after{content:"";position:absolute;right:0;left:0;bottom:4px;height:6px;ba
 .replay:active{transform:scale(.97)}
 footer{position:relative;z-index:1;text-align:center;padding:10px 0 34px;color:rgba(191,179,154,.6);font-size:15px;letter-spacing:1px}
 
+
+.portrait{position:relative;width:var(--ps);height:var(--ps);margin:0 auto;border-radius:50%}
+.portrait img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #0a2328, 0 18px 40px rgba(0,0,0,.45)}
+.portrait::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#a8782a,#f4dc98,#fff6d6,#d9b35b,#a8782a,#f4dc98,#a8782a);animation:spin 9s linear infinite}
+.portrait::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(244,220,152,.45);animation:spin 40s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait .badge{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 40% 35%,#fff0c0,#d4a648 60%,#8c6120);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 0 3px #0b2a30}
+.portrait .badge svg{width:34px;height:34px}
+.cover-portrait{--ps:150px;margin-bottom:6px}
+.letter-portrait{--ps:clamp(170px,44vw,220px);margin-bottom:22px}
+
 /* ظهور تدريجي */
 .rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1), filter 1.1s ease}
 .rv.in{opacity:1;transform:none;filter:none}
@@ -121,6 +133,7 @@ footer{position:relative;z-index:1;text-align:center;padding:10px 0 34px;color:r
 <div class="pattern"></div>
 
 <section id="cover">
+  <div class="portrait cover-portrait"><img src="portrait.jpg" alt="الدكتور أحمد بن علي آل مشرف"></div>
   <div class="cover-to">رسالة خاصة إلى</div>
   <div class="cover-name">الدكتور أحمد بن علي آل مشرف</div>
   <button class="seal" id="seal" aria-label="افتح الرسالة">
@@ -150,13 +163,7 @@ footer{position:relative;z-index:1;text-align:center;padding:10px 0 34px;color:r
     <svg class="corner bl" viewBox="0 0 64 64" fill="none" stroke="#d9b35b" stroke-width="1.4"><path d="M4 60 V18 Q4 4 18 4 H60"/><path d="M12 60 V22 Q12 12 22 12 H60" stroke-opacity=".5"/><circle cx="18" cy="18" r="4" fill="#d9b35b"/></svg>
     <svg class="corner br" viewBox="0 0 64 64" fill="none" stroke="#d9b35b" stroke-width="1.4"><path d="M4 60 V18 Q4 4 18 4 H60"/><path d="M12 60 V22 Q12 12 22 12 H60" stroke-opacity=".5"/><circle cx="18" cy="18" r="4" fill="#d9b35b"/></svg>
 
-    <svg class="cap rv" viewBox="0 0 100 100">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset="1" stop-color="#b88a33"/></linearGradient></defs>
-      <path fill="url(#g)" d="M8 42 L50 22 L92 42 L50 62 Z"/>
-      <path fill="url(#g)" opacity=".85" d="M27 52 v16 c0 10 46 10 46 0 v-16 L50 62 Z"/>
-      <path d="M84 46 v22" stroke="#d9b35b" stroke-width="2.4"/>
-      <path fill="#d9b35b" d="M80 68 h8 l2 12 h-12 z"/>
-    </svg>
+    <div class="portrait letter-portrait rv"><img src="portrait.jpg" alt="الدكتور أحمد بن علي آل مشرف"><span class="badge"><svg viewBox="0 0 100 100"><path fill="#5a3c10" d="M8 42 L50 22 L92 42 L50 62 Z"/><path fill="#5a3c10" d="M27 52 v16 c0 10 46 10 46 0 v-16 L50 62 Z"/><path d="M84 46 v22" stroke="#5a3c10" stroke-width="4"/></svg></span></div>
 
     <h1 class="rv">حين يتوّج العلم بالوفاء</h1>
     <div class="divider rv"><i></i><svg viewBox="0 0 24 24" fill="#d9b35b"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg><i></i></div>
